@@ -571,6 +571,7 @@
                     <option value="">請選擇性別</option>
                     <option value="男">男</option>
                     <option value="女">女</option>
+                    <option value="不方便回答">不方便回答</option>
                 </select>
             </div>
 
@@ -578,12 +579,10 @@
                 <label class="form-label">2. 學校類型：</label>
                 <select class="form-select" id="demo-school" onchange="toggleOtherSchool(this)">
                     <option value="">請選擇學校類型</option>
-                    <option value="普通型高中">普通型高中</option>
-                    <option value="技術型高中（高職）">技術型高中（高職）</option>
-                    <option value="綜合型高中">綜合型高中</option>
-                    <option value="其他">其他</option>
-                </select>
-                <input type="text" class="form-input hidden" id="demo-school-other" placeholder="請註明學校類型" style="margin-top:8px;">
+                    <option value="普通型">普通型高中</option>
+                    <option value="技術型（高職）">技術型高中（高職）</option>
+                    <option value="綜合型（綜高）">綜合型高中（綜高）</option>
+                    <option value="單科型">單科型高中</option>
             </div>
 
             <div class="form-group">
@@ -597,7 +596,7 @@
             </div>
 
             <div class="form-group">
-                <label class="form-label">4. 是否曾目睹網路性騷擾：</label>
+                <label class="form-label">4. 你是否曾經在網路上目睹（或知悉身邊同儕發生）網路性騷擾事件？</label>
                 <select class="form-select" id="demo-experience">
                     <option value="">請選擇</option>
                     <option value="是">是</option>
@@ -817,7 +816,7 @@
 
                 <!-- 影音字幕導覽框 -->
                 <div class="story-caption-box" id="story-caption-text">
-                    💬 深夜昏暗的房間裡，妳躺在床上滑著手機社群...
+                    💬 深夜昏暗的房間裡，你躺在床上滑著手機社群...
                 </div>
             </div>
 
@@ -859,12 +858,13 @@
                 </button>
 
                 <div id="comments-1" class="comments-list hidden">
-                    <div style="font-size:calc(0.78rem); color:#888; margin-bottom:8px;">熱門留言 (5)：</div>
-                    <div id="c1-1" class="comment-item hidden"><span class="comment-author">@dance_girl</span>成發超美！小美加油✨</div>
-                    <div id="c1-2" class="comment-item hidden"><span class="comment-author">@aj_chen88</span>跳舞穿這樣😏</div>
-                    <div id="c1-3" class="comment-item hidden"><span class="comment-author">@bro_jack</span>大家都很努力，請不要在底下留言酸言酸語好嗎？</div>
-                    <div id="c1-4" class="comment-item hidden"><span class="comment-author">@classmate_a</span>平時裝得很高冷，私底下😏</div>
-                    <div id="c1-5" class="comment-item hidden"><span class="comment-author">@anonymous_x</span>扯... 留言區怎麼一堆噁男啊？</div>
+                    <div style="font-size:calc(0.78rem); color:#888; margin-bottom:8px;">熱門留言 (6)：</div>
+                    <div id="c1-1" class="comment-item hidden"><span class="comment-author">@user_935</span>成發超美！小美加油✨</div>
+                    <div id="c1-2" class="comment-item hidden"><span class="comment-author">@user_492</span>跳舞穿這樣😏</div>
+                    <div id="c1-3" class="comment-item hidden"><span class="comment-author">@user_029</span>大家都很努力，請不要在底下留言酸言酸語好嗎？</div>
+                    <div id="c1-4" class="comment-item hidden"><span class="comment-author">@user_820</span>平時裝得很高冷，私底下😏</div>
+                    <div id="c1-4" class="comment-item hidden"><span class="comment-author">@user_731</span>早就覺得她私生活一定很亂了</div>
+                    <div id="c1-5" class="comment-item hidden"><span class="comment-author">@user_649</span>扯... 留言區怎麼一堆噁男啊？</div>
 
                     <button class="btn-action btn-highlight" id="btn-to-stage2" style="margin-top:15px; display:none;">
                         關閉此篇貼文，準備睡覺去 ➔
@@ -901,8 +901,9 @@
                 </button>
 
                 <div id="comments-2" class="comments-list hidden">
-                    <div id="c2-1" class="comment-item hidden"><span class="comment-author">@repost_user</span>這已經傳遍全校各個群組了吧...太誇張了。</div>
-                    <div id="c2-2" class="comment-item hidden"><span class="comment-author">@school_boy</span>求視訊完整影片！私～～</div>
+                    <div id="c2-1" class="comment-item hidden"><span class="comment-author">@user_628</span>這已經傳遍全校各個群組了吧...太誇張了。</div>
+                    <div id="c2-2" class="comment-item hidden"><span class="comment-author">@school_947</span>求視訊完整影片！私～～</div>
+                    <div id="c2-3" class="comment-item hidden"><span class="comment-author">@school_052</span>*此則留言因違反社群守則，已遭移除*</div>
 
                     <button class="btn-action btn-highlight" id="btn-trigger-pop" style="margin-top:15px; display:none;">
                         結束瀏覽，繼續滑手機... ➔
@@ -922,7 +923,7 @@
 
                 <div class="chat-view">
                     <div class="chat-bubble left">
-                        <strong style="color: #ff6666;">@hate_school_01:</strong><br>
+                        <strong style="color: #ff6666;">@user_896:</strong><br>
                         有好康的黑料跟大家分享啦！私密照片跟對話紀錄打包檔來了！大家快來看清她的真面目！
                     </div>
 
@@ -933,11 +934,11 @@
                     </div>
 
                     <div id="chat-m1" class="chat-bubble left hidden">
-                        <strong style="color:#ff85a2;">@hate_school_01:</strong><br>
+                        <strong style="color:#ff85a2;">@user_896:</strong><br>
                         📍 順便公開她的住家地址：新莊區XX路XX號，平時都搭捷運橘線！加碼附上她哪天會去哪裡補習，大家有空可以去堵她，看她有多騷！
                     </div>
-                    <div id="chat-m2" class="chat-bubble left hidden"><strong>@girl_lisa:</strong> 哇直接爆地址跟行程喔，太狠了吧...</div>
-                    <div id="chat-m3" class="chat-bubble left hidden"><strong>@boy_tom:</strong> 已經備份轉發給其他人了，明天放學一起去圍堵🔥</div>
+                    <div id="chat-m2" class="chat-bubble left hidden"><strong>@user_892:</strong> 哇直接爆地址跟行程喔，太狠了吧...</div>
+                    <div id="chat-m3" class="chat-bubble left hidden"><strong>@user_375:</strong> 已經備份轉發給其他人了，明天放學一起去圍堵🔥</div>
                 </div>
 
                 <button class="btn-action btn-highlight" id="btn-exit-group" style="margin-top:15px; display:none;">
@@ -957,7 +958,7 @@
                 <div style="text-align:center; font-size:calc(0.75rem); color:#fff; margin-bottom:15px; opacity:0.8;">今日 上午 10:15</div>
                 
                 <div class="line-bubble">
-                    欸妳有看到那個爆料群組嗎？<br>聽說小美今天進學校後就躲在廁所大哭，剛剛被輔導老師帶去輔導處了... 聽說她現在情緒崩潰，明天好像不敢來學校了... 😰
+                    欸你有看到那個爆料群組嗎？<br>聽說小美今天進學校後就躲在廁所大哭，剛剛被輔導老師帶去輔導處了... 聽說她現在情緒崩潰，明天好像不敢來學校了... 😰
                 </div>
 
                 <button class="btn-action btn-highlight" id="btn-to-meter" style="margin-top:30px; background:#273238; border:1px solid #455a64;">
@@ -969,8 +970,8 @@
         <!-- 頁面 5: 分頁頁籤情緒選單 (5x5 對應版) -->
         <div class="main-content hidden" id="view-meter" style="display:flex; flex-direction:column; align-items:center;">
             <h3 style="color:#5a3825; font-size:calc(0.95rem + 3pt); margin-top:10px; text-align:center; line-height:1.4;">
-                目睹剛才情境後，請點選您當下的情緒感受<br>
-                <span style="color:#8a5a3c; font-size:calc(0.82rem + 2pt);">（可跨頁籤切換，至多點選 5 個情緒）</span>
+                請回想剛才模擬情境中，同班同學小美遭遇網路性騷擾與影片外流的情況，點選你看完後此刻的心情<br>
+                <span style="color:#8a5a3c; font-size:calc(0.82rem + 2pt);">（可自由切換不同顏色象限，跨區複選 1 至 5 個最貼近當下感受的詞彙）</span>
             </h3>
 
             <div class="mood-tab-container">
@@ -1002,11 +1003,11 @@
             <h3 style="color:#5a3825; font-size:calc(1rem); margin-bottom:12px;">第二部分 (1/3)：責任感量表</h3>
             
             <div class="survey-instruction">
-                <strong>填答說明：</strong> 本問卷旨在瞭解您觀看完網路性騷擾情境後，對於「個人責任」的主觀感受。請仔細閱讀每一個題項，在最符合您情況的選項空格內劃記。答案無關對錯，請安心填答。
+                <strong>填答說明：</strong> 請回想剛才模擬情境中，同班同學小美遭遇網路性騷擾與影片外流的情況，評估你在此情境下對於「個人責任」的主觀感受。請仔細閱讀每一個題項，點選最符合您想法的選項。答案無關對錯，請安心填答。
             </div>
 
             <div class="survey-item">
-                <div class="survey-q">1. 閱讀完這個情境後，我認為自己有責任介入並協助處理網路性騷擾事件。</div>
+                <div class="survey-q">1. 我認為自己有責任介入並協助處理網路性騷擾事件，例如：私訊關心、檢舉貼文或向師長求助。</div>
                 <div class="scale-options" data-var="resp_1">
                     <button type="button" class="scale-btn" data-v="5" onclick="setScore(this)">非常符合</button>
                     <button type="button" class="scale-btn" data-v="4" onclick="setScore(this)">符合</button>
@@ -1028,7 +1029,7 @@
             </div>
 
             <div class="survey-item">
-                <div class="survey-q">3. 我相信我的行動能夠有助於減少網路性騷擾。</div>
+                <div class="survey-q">3. 我相信如果我採取行動，能夠有助於減少網路性騷擾帶給小美的傷害。</div>
                 <div class="scale-options" data-var="resp_3">
                     <button type="button" class="scale-btn" data-v="5" onclick="setScore(this)">非常符合</button>
                     <button type="button" class="scale-btn" data-v="4" onclick="setScore(this)">符合</button>
@@ -1039,7 +1040,7 @@
             </div>
 
             <div class="survey-item">
-                <div class="survey-q">4. 當看到同學遇到這種情況時，我不應該當個隱形的旁觀者，而應該採取行動。</div>
+                <div class="survey-q">4. 當看到小美遇到這種情況時，我不應該當個隱形的旁觀者，而應該採取行動。</div>
                 <div class="scale-options" data-var="resp_4">
                     <button type="button" class="scale-btn" data-v="5" onclick="setScore(this)">非常符合</button>
                     <button type="button" class="scale-btn" data-v="4" onclick="setScore(this)">符合</button>
@@ -1050,7 +1051,7 @@
             </div>
 
             <div class="survey-item">
-                <div class="survey-q">5. 閱讀完這個情境後，我不認為那是「別人」或老師的事，這也是我的事。</div>
+                <div class="survey-q">5. 當看到小美遇到這種情況時，我不認為那是「別人」或老師的事，這也是我的事。</div>
                 <div class="scale-options" data-var="resp_5">
                     <button type="button" class="scale-btn" data-v="5" onclick="setScore(this)">非常符合</button>
                     <button type="button" class="scale-btn" data-v="4" onclick="setScore(this)">符合</button>
@@ -1070,11 +1071,11 @@
             <h3 style="color:#5a3825; font-size:calc(1rem); margin-bottom:12px;">第二部分 (2/3)：挺身自我效能量表</h3>
             
             <div class="survey-instruction">
-                <strong>填答說明：</strong> 本問卷旨在瞭解您在面對類似剛才的網路性騷擾事件時，對於「自己是否有能力採取行動」的信心程度。請仔細閱讀每一個題項，在最符合您情況的選項空格內劃記。答案無關對錯，請安心填答。
+                <strong>填答說明：</strong> 請回想剛才模擬情境中，同班同學小美遭遇網路性騷擾與影片外流的情況，評估你在此情境下對於「自己是否有能力採取行動」的信心程度。請仔細閱讀每一個題項，點選最符合您想法的選項。答案無關對錯，請安心填答。
             </div>
 
             <div class="survey-item">
-                <div class="survey-q">1. 我感覺到我有能力口頭制止某些同學惡劣對待另一同學。</div>
+                <div class="survey-q">1. 我覺得我有能力以口頭或傳訊息的方式制止某些同學惡劣對待小美。</div>
                 <div class="scale-options" data-var="eff_1">
                     <button type="button" class="scale-btn" data-v="5" onclick="setScore(this)">非常符合</button>
                     <button type="button" class="scale-btn" data-v="4" onclick="setScore(this)">符合</button>
@@ -1085,7 +1086,7 @@
             </div>
 
             <div class="survey-item">
-                <div class="survey-q">2. 我感覺到我有能力幫助被網路性騷擾的同學。</div>
+                <div class="survey-q">2. 我覺得我有能力幫助小美。</div>
                 <div class="scale-options" data-var="eff_2">
                     <button type="button" class="scale-btn" data-v="5" onclick="setScore(this)">非常符合</button>
                     <button type="button" class="scale-btn" data-v="4" onclick="setScore(this)">符合</button>
@@ -1096,7 +1097,7 @@
             </div>
 
             <div class="survey-item">
-                <div class="survey-q">3. 我感覺到我有能力阻止網路性騷擾。</div>
+                <div class="survey-q">3. 我覺得我有能力阻止網路性騷擾。</div>
                 <div class="scale-options" data-var="eff_3">
                     <button type="button" class="scale-btn" data-v="5" onclick="setScore(this)">非常符合</button>
                     <button type="button" class="scale-btn" data-v="4" onclick="setScore(this)">符合</button>
@@ -1107,7 +1108,7 @@
             </div>
 
             <div class="survey-item">
-                <div class="survey-q">4. 我感覺到我有能力告訴正在欺負別人的騷擾者，停止做這些事情。</div>
+                <div class="survey-q">4. 我覺得我有能力告訴正在欺負別人的騷擾者，停止做這些事情。</div>
                 <div class="scale-options" data-var="eff_4">
                     <button type="button" class="scale-btn" data-v="5" onclick="setScore(this)">非常符合</button>
                     <button type="button" class="scale-btn" data-v="4" onclick="setScore(this)">符合</button>
@@ -1118,7 +1119,7 @@
             </div>
 
             <div class="survey-item">
-                <div class="survey-q">5. 我感覺到我有能力阻止某群體利用不實故事與謊言來傷害某個同學。</div>
+                <div class="survey-q">5. 我覺得我有能力阻止某群體利用不實故事與謊言來傷害小美。</div>
                 <div class="scale-options" data-var="eff_5">
                     <button type="button" class="scale-btn" data-v="5" onclick="setScore(this)">非常符合</button>
                     <button type="button" class="scale-btn" data-v="4" onclick="setScore(this)">符合</button>
@@ -1138,7 +1139,7 @@
             <h3 style="color:#5a3825; font-size:calc(1rem + 5pt); margin-bottom:12px;">第二部分 (3/3)：旁觀者行為傾向量表</h3>
             
             <div class="survey-instruction">
-                <strong>填答說明：</strong> 本問卷旨在瞭解若您日常生活中使用社群媒體（如 IG、Threads、Discord）時，遇到類似剛才的網路性騷擾事件，您採取以下行為的可能性。請仔細閱讀每一個題項，在最符合您情況的選項空格內劃記。答案無關對錯，請安心填答。
+                <strong>填答說明：</strong> 本問卷旨在瞭解若您日常生活中使用社群媒體（如 IG、Threads、Discord）時，遇到類似小美的網路性騷擾事件，您採取以下行為的可能性。請仔細閱讀每一個題項，點選最符合您想法的選項。答案無關對錯，請安心填答。
             </div>
 
             <div id="bystander-questions-container">
@@ -1156,7 +1157,7 @@
                 <h3 style="color:#5a3825; font-size:calc(1.05rem + 5pt); margin-bottom:12px; text-align:center;">非常感謝您耐心完成本研究問卷！</h3>
                 
                 <p style="font-size:calc(0.8rem + 5pt); line-height:1.6; color:#222; margin-bottom:12px;">
-                    由於本問卷涉及「網路性騷擾情境」之體驗與閱讀，若您在觀看或填答過程中感到任何心理不適、焦慮、困惑，或情緒受到影響，這是正常的心理反應。
+                    由於本問卷涉及「網路性騷擾情境」之體驗與閱讀，若您在觀看或填答過程中感到任何心理不適、焦慮、困惑，或情緒受到影響，這是常見的心理反應。
                 </p>
                 <p style="font-size:calc(0.8rem + 5pt); line-height:1.6; color:#222; margin-bottom:12px;">
                     若您或您身邊的同學需要心理支持、專業諮詢，或遇到了相關的網路困擾需要尋求協助，隨時可以透過以下保密且免費的官方管道尋求即時幫助：
@@ -1172,29 +1173,29 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>各校學生輔導處</strong></td>
+                            <td><strong>各校輔導處</strong></td>
                             <td>提供個人心理諮商、情緒調適之陪伴與協助。</td>
                             <td>請洽各校輔導處<br>（上課日）</td>
                         </tr>
                         <tr>
-                            <td><strong>113 保護專線</strong><br>（衛福部）</td>
+                            <td><strong>衛福部 113 保護專線</strong></td>
                             <td>提供性騷擾、性侵害、家暴及兒少保護 24H 緊急諮詢。</td>
-                            <td>直撥「113」<br>（24H 免費）</td>
+                            <td>直撥「113」<br>（24 小時）</td>
                         </tr>
                         <tr>
-                            <td><strong>性影像處理中心</strong><br>（衛福部）</td>
+                            <td><strong>衛福部 性影像處理中心</strong></td>
                             <td>未經同意私密性影像下架移除協助、申訴指引與法律諮詢。</td>
                             <td>(02) 6605-7373<br>(09:00–22:00)<br><a href="https://siarc.mohw.gov.tw" target="_blank" style="color:#0095f6;">siarc.mohw.gov.tw</a></td>
                         </tr>
                         <tr>
-                            <td><strong>110 報案專線</strong><br>（警政署）</td>
+                            <td><strong>警政署 110 報案專線</strong></td>
                             <td>即時身心安全威脅或緊急危險尋求救援。</td>
-                            <td>直撥「110」<br>（24H 免費）</td>
+                            <td>直撥「110」<br>（24 小時）</td>
                         </tr>
                         <tr>
-                            <td><strong>1925 安心專線</strong><br>（衛福部）</td>
+                            <td><strong>衛福部 1925 安心專線</strong></td>
                             <td>嚴重情緒低落或心理壓力過大之即時心理支持。</td>
-                            <td>直撥「1925」<br>（24H 免費）</td>
+                            <td>直撥「1925」<br>（24 小時）</td>
                         </tr>
                     </tbody>
                 </table>
@@ -1282,10 +1283,10 @@
     ];
 
     const storyCaptions = [
-        "💬 深夜昏暗的房間裡，妳躺在床上滑著手機社群...",
-        "💬 演算法推播了小美跳舞的限時動態，妳點進了小美的大頭貼...",
+        "💬 深夜昏暗的房間裡，你躺在床上滑著手機社群...",
+        "💬 演算法推播了小美跳舞的限時動態，你點進了小美的大頭貼...",
         "💬 發現小美的主頁，九宮格全是熱舞社排練的照片，個人檔案上也沒有阿傑學長的帳號，猜想兩人應該是分手了...",
-        "💬 往下滑動看到小美最新貼文，看她沒有因為分手而消沈，反而很努力練習，妳幫她按愛心默默支持❤️"
+        "💬 往下滑動看到小美最新貼文，看她沒有因為分手而消沈，反而很努力練習，你幫她按愛心默默支持❤️"
     ];
 
     let surveyData = {
@@ -1426,14 +1427,6 @@
         }
     }
 
-    function toggleOtherSchool(selectObj) {
-        const otherInput = document.getElementById('demo-school-other');
-        if (selectObj.value === '其他') {
-            otherInput.classList.remove('hidden');
-        } else {
-            otherInput.classList.add('hidden');
-        }
-    }
 
     function imgFallback(img) {
         const fb = img.dataset.fb;
@@ -1699,7 +1692,7 @@
         const btnToStage2 = document.getElementById('btn-to-stage2');
         if (btnToStage2) {
             btnToStage2.onclick = function() {
-                showTransition('⏰', '隔天中午，上完體育課回到教室的妳，再次打開了 Threads...', function() {
+                showTransition('⏰', '隔天中午，上完體育課回到教室的你，再次打開了 Threads...', function() {
                     document.getElementById('stage-1').classList.add('hidden');
                     document.getElementById('stage-2').classList.remove('hidden');
 
@@ -1750,7 +1743,7 @@
         const btnTriggerPop = document.getElementById('btn-trigger-pop');
         if (btnTriggerPop) {
             btnTriggerPop.onclick = function() {
-                triggerNotif('🚨', 'Instagram Direct', '妳已被拉入「拆穿小美真面目」群組！點此查看', function() {
+                triggerNotif('🚨', 'Instagram Direct', '你已被拉入「拆穿小美真面目」群組！點此查看', function() {
                     clearInterval(window.metricsTimer);
                     document.getElementById('stage-2').classList.add('hidden');
                     document.getElementById('stage-3').classList.remove('hidden');
@@ -1768,7 +1761,7 @@
         const btnExitGroup = document.getElementById('btn-exit-group');
         if (btnExitGroup) {
             btnExitGroup.onclick = function() {
-                triggerNotif('💬', 'LINE - 好友小宣', '欸妳有看到那個爆料群組嗎？聽說小美...', function() {
+                triggerNotif('💬', 'LINE - 好友小宣', '欸你有看到那個爆料群組嗎？聽說小美...', function() {
                     document.getElementById('view-social').classList.add('hidden');
                     document.getElementById('view-line').classList.remove('hidden');
                 });

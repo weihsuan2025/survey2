@@ -1513,11 +1513,11 @@
                 qDiv.innerHTML = `
                     <div class="survey-q">${qObj.text}</div>
                     <div class="scale-options" data-var="${qObj.id}">
-                        <button type="button" class="scale-btn" data-v="5" onclick="setBystanderScore(this, '${qObj.id}', ${isAttn}, ${targetVal})">非常符合</button>
-                        <button type="button" class="scale-btn" data-v="4" onclick="setBystanderScore(this, '${qObj.id}', ${isAttn}, ${targetVal})">符合</button>
+                        <button type="button" class="scale-btn" data-v="5" onclick="setBystanderScore(this, '${qObj.id}', ${isAttn}, ${targetVal})">非常可能</button>
+                        <button type="button" class="scale-btn" data-v="4" onclick="setBystanderScore(this, '${qObj.id}', ${isAttn}, ${targetVal})">可能</button>
                         <button type="button" class="scale-btn" data-v="3" onclick="setBystanderScore(this, '${qObj.id}', ${isAttn}, ${targetVal})">普通</button>
-                        <button type="button" class="scale-btn" data-v="2" onclick="setBystanderScore(this, '${qObj.id}', ${isAttn}, ${targetVal})">不符合</button>
-                        <button type="button" class="scale-btn" data-v="1" onclick="setBystanderScore(this, '${qObj.id}', ${isAttn}, ${targetVal})">非常不符合</button>
+                        <button type="button" class="scale-btn" data-v="2" onclick="setBystanderScore(this, '${qObj.id}', ${isAttn}, ${targetVal})">不可能</button>
+                        <button type="button" class="scale-btn" data-v="1" onclick="setBystanderScore(this, '${qObj.id}', ${isAttn}, ${targetVal})">非常不可能</button>
                     </div>
                 `;
                 bystanderContainer.appendChild(qDiv);

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>家長暨學生參與研究知情同意書</title>
+    <style>
+        :root {
+            --primary: #5a3825;
+            --accent: #0052cc;
+            --bg: #f8f5f2;
+            --card: #ffffff;
+            --border: #e3d6ca;
+            --text: #222222;
+            --muted: #666666;
+            --danger: #c92a3e;
+            --success: #1c8c4b;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 20px 14px 48px;
+            line-height: 1.65;
+        }
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 20px rgba(90, 56, 37, 0.05);
+        }
+        .title-main {
+            color: var(--primary);
+            font-size: 1.25rem;
+            font-weight: 800;
+            line-height: 1.45;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .title-sub {
+            color: #8a5a3c;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1.5px solid var(--border);
+        }
+        h3 {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin: 18px 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        p {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+        ul {
+            margin: 6px 0 12px 20px;
+            font-size: 0.94rem;
+        }
+        li { margin-bottom: 4px; }
+        .info-box {
+            background: #faf6f2;
+            border-left: 4px solid #8a5a3c;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            margin: 12px 0;
+        }
+        .section-badge {
+            display: inline-block;
+            background: #efe4da;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .field-group { margin-bottom: 14px; }
+        .field-label {
+            display: block;
+            font-size: 0.94rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #333;
+        }
+        .req { color: var(--danger); margin-left: 3px; }
+        input[type="text"], input[type="date"] {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1.5px solid #d6c9bd;
+            border-radius: 10px;
+            font-size: 0.96rem;
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+        input[type="text"]:focus, input[type="date"]:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .radio-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1.5px solid #d6c9bd;
+            border-radius: 12px;
+            background: #faf6f2;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+        .radio-card input[type="radio"] {
+            margin-top: 4px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+            flex-shrink: 0;
+        }
+        .radio-card.selected {
+            background: #eef4ff;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+        /* 手寫簽名板 */
+        .sig-wrapper {
+            border: 2px dashed #b9a796;
+            border-radius: 14px;
+            background: #fffdf9;
+            overflow: hidden;
+            position: relative;
+        }
+        .sig-canvas {
+            width: 100%;
+            height: 170px;
+            display: block;
+            touch-action: none; /* 防止手機簽名時滑動整頁 */
+            cursor: crosshair;
+        }
+        .sig-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: #f5efe9;
+            border-top: 1px solid #e3d6ca;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+        .btn-clear {
+            background: #fff;
+            border: 1px solid #c9b9aa;
+            color: #5a3825;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-clear:hover { background: #efe4da; }
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #0095f6 0%, #0052cc 100%);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 82, 204, 0.28);
+            transition: opacity 0.2s, transform 0.1s;
+        }
+        .btn-submit:active { transform: scale(0.99); }
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .alert-error {
+            background: #fff0f1;
+            border: 1.5px solid #f5c2c7;
+            color: var(--danger);
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            margin-bottom: 14px;
+            display: none;
+        }
+        .success-card {
+            text-align: center;
+            padding: 40px 24px;
+            display: none;
+        }
+        .success-icon { font-size: 3.6rem; margin-bottom: 12px; }
+        .note-small {
+            font-size: 0.84rem;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+        @media (max-width: 520px) {
+            body { padding: 14px 10px 40px; }
+            .card { padding: 18px 14px; }
+            .field-row { grid-template-columns: 1fr; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 同意書說明內容 -->
+    <div id="form-wrapper">
+        <div class="card">
+            <div class="title-main">【北部地區高中職生面對網路性騷擾之情緒維度與旁觀者行為傾向之關聯研究】</div>
+            <div class="title-sub">家長暨學生參與研究知情同意書</div>
+
+            <p>親愛的家長與同學，您好：</p>
+            <p>本研究由國立臺北教育大學課程與教學傳播科技研究所崔夢萍教授指導、研究生魏孝軒執行，旨在了解現今高中職學生在面對網路不當言論與性騷擾情境時，內在的情緒感受與同儕互助態度。研究結果將有助於學校與教育單位發展更完善的網路安全與心理輔導支持方案，協助青少年建立健康的數位社群界線。</p>
+            <p>為符合學術研究倫理並保障同學權益，本研究正式進行前，需徵得家長（法定代理人）與同學的同意。以下為研究內容與隱私保護說明，請您仔細閱讀：</p>
+
+            <h3>一、研究進行方式</h3>
+            <p><strong>（一）施測流程：</strong>同學將透過線上問卷系統進行作答，首先會填答基本資料，接著體驗一段模擬日常社群軟體互動的「網路性騷擾數位互動教材」，最後依自身真實感受填寫相關態度量表。</p>
+            <p><strong>（二）所需時間：</strong>整體體驗與填答時間約需 5 至 10 分鐘。</p>
+
+            <h3>二、潛在風險、防護機制與身心支持</h3>
+            <p><strong>（一）內容警示與去識別化：</strong>本研究設計之模擬情境旨在貼近高中職生常見之網路互動經驗，所有模擬畫面皆已進行馬賽克與去識別化處理。</p>
+            <p><strong>（二）隨時退出權利：</strong>在操作互動教材前系統將顯示內容警示，且於作答過程的每個頁面均設有「若感到不適可隨時跳過或退出」之友善按鈕。無論家長或同學，在研究進行前或進行中皆可隨時無條件退出，絕不會對學生的學業成績、操行或任何校內權益造成任何不利影響。</p>
+            <p><strong>（三）心理支持資源：</strong>若同學在觀看模擬情境後，感到任何情緒困擾或不適，問卷最末頁均附有完整求助資源，亦可隨時聯繫以下管道尋求協助：</p>
+            <ul>
+                <li>校內資源：各校輔導處</li>
+                <li>衛生福利部 24 小時安心專線：1925（依舊愛我）</li>
+                <li>衛生福利部保護專線：113</li>
+                <li>衛生福利部性影像處理中心：(02) 6605-7373</li>
+                <li>內政部警政署報案專線：110</li>
+            </ul>
+
+            <h3>三、匿名保密與資料隔離承諾</h3>
+            <p><strong>（一）完全匿名填答：</strong>本研究採完全匿名方式進行，問卷中不會蒐集同學的姓名、座號、學號、身分證字號或任何可辨識個人身分的資訊。</p>
+            <p><strong>（二）學校端資料隔離：</strong>協助發放問卷連結之老師僅負責施測流程引導，完全無法接觸、調閱或得知任何個別學生的作答內容與情緒反應紀錄。</p>
+            <p><strong>（三）資料保存與用途：</strong>所有回收之電子數據均儲存於研究者之個人雲端與電腦中，僅供本研究進行整體統計分析與學術發表使用，並於研究結束且論文發表後依法銷毀，絕不作其他商業或非學術用途。</p>
+
+            <h3>四、聯絡方式</h3>
+            <div class="info-box">
+                若您對本研究有任何疑問或建議，歡迎聯繫：<br>
+                <strong>指導教授：</strong>國立臺北教育大學課程與教學傳播科技研究所 崔夢萍教授<br>
+                <strong>研究生：</strong>魏孝軒（電子信箱：<a href="mailto:g111444011@grad.ntue.edu.tw" style="color:#0052cc;">g111444011@grad.ntue.edu.tw</a>）
+            </div>
+        </div>
+
+        <!-- 學生識別資訊（供課堂確認名單用，與問卷資料庫完全隔離） -->
+        <div class="card">
+            <span class="section-badge">第一部分：學生基本資料（僅供確認同意名單）</span>
+            <p class="note-small" style="margin-bottom:14px;">※ 此區資訊僅用於核對同意書繳交名單，<strong>與正式問卷資料庫完全分開存放</strong>，問卷填答仍為 100% 匿名。</p>
+
+            <div class="field-group">
+                <label class="field-label" for="school">學校<span class="req">*</span></label>
+                <input type="text" id="school" placeholder="例如：○○高中">
+            </div>
+
+            <div class="field-row">
+                <div class="field-group">
+                    <label class="field-label" for="className">班級<span class="req">*</span></label>
+                    <input type="text" id="className" placeholder="例如：101 或 高一忠">
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="seatNo">座號<span class="req">*</span></label>
+                    <input type="text" id="seatNo" placeholder="例如：15">
+                </div>
+            </div>
+        </div>
+
+        <!-- 家長意見與簽章 -->
+        <div class="card">
+            <span class="section-badge">第二部分：家長（法定代理人）意見與簽章</span>
+            <div class="radio-group" id="parent-radio-group">
+                <label class="radio-card">
+                    <input type="radio" name="parentConsent" value="同意">
+                    <span>我已詳細閱讀上述說明，<strong>同意</strong>貴子弟參與本研究。</span>
+                </label>
+                <label class="radio-card">
+                    <input type="radio" name="parentConsent" value="不同意">
+                    <span>我已詳細閱讀上述說明，<strong>不同意</strong>貴子弟參與本研究。</span>
+                </label>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label">家長（法定代理人）簽章<span class="req">*</span></label>
+                <div class="sig-wrapper">
+                    <canvas id="parent-sig" class="sig-canvas"></canvas>
+                    <div class="sig-toolbar">
+                        <span>請用手指或滑鼠於上方空白處簽名</span>
+                        <button type="button" class="btn-clear" onclick="clearPad('parent')">清除重簽</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+                <label class="field-label" for="parentDate">日期<span class="req">*</span></label>
+                <input type="date" id="parentDate">
+            </div>
+        </div>
+
+        <!-- 學生意見與簽名 -->
+        <div class="card">
+            <span class="section-badge">第三部分：學生本人意見與簽名</span>
+            <div class="radio-group" id="student-radio-group">
+                <label class="radio-card">
+                    <input type="radio" name="studentConsent" value="同意">
+                    <span>我已了解研究內容與自身權益，<strong>願意</strong>參與本研究。</span>
+                </label>
+                <label class="radio-card">
+                    <input type="radio" name="studentConsent" value="不同意">
+                    <span>我已了解研究內容與自身權益，<strong>不願意</strong>參與本研究。</span>
+                </label>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label">學生簽名<span class="req">*</span></label>
+                <div class="sig-wrapper">
+                    <canvas id="student-sig" class="sig-canvas"></canvas>
+                    <div class="sig-toolbar">
+                        <span>請用手指或滑鼠於上方空白處簽名</span>
+                        <button type="button" class="btn-clear" onclick="clearPad('student')">清除重簽</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+                <label class="field-label" for="studentDate">日期<span class="req">*</span></label>
+                <input type="date" id="studentDate">
+            </div>
+        </div>
+
+        <div id="error-box" class="alert-error"></div>
+        <button type="button" id="btn-submit" class="btn-submit" onclick="submitConsent()">✅ 送出知情同意書</button>
+    </div>
+
+    <!-- 送出成功畫面 -->
+    <div id="success-wrapper" class="card success-card">
+        <div class="success-icon">🎉</div>
+        <h2 style="color:var(--success); margin-bottom:10px;">已成功送出同意書！</h2>
+        <p style="text-align:center; color:#444;" id="success-msg">感謝家長與同學的填寫，系統已收到您的簽署紀錄。您可以安心關閉此網頁。</p>
+    </div>
+
+</div>
+
+<script>
+    // ====== 請在這裡貼上你的 Google Apps Script 網頁應用程式網址 ======
+    const CONSENT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzzcs5myvl9xXo-m8rqfme7XPUCEWI06Ms9EF1d_SNe6Eat-7vnTb7kShBKHSsUqgeT/exec';
+
+    // 預設填入今天日期
+    const todayStr = new Date().toISOString().split('T')[0];
+    document.getElementById('parentDate').value = todayStr;
+    document.getElementById('studentDate').value = todayStr;
+
+    // 單選卡片高亮效果
+    document.querySelectorAll('.radio-group').forEach(group => {
+        group.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                group.querySelectorAll('.radio-card').forEach(card => card.classList.remove('selected'));
+                radio.closest('.radio-card').classList.add('selected');
+            });
+        });
+    });
+
+    // ====== 手寫簽名板邏輯（原生 HTML5 Canvas，免外部套件） ======
+    function createSigPad(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+        let hasSigned = false;
+
+        function resizeCanvas() {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            const rect = canvas.getBoundingClientRect();
+            // 避免捲動時重複清空已簽名畫面
+            if (canvas.width === rect.width * ratio && canvas.height === rect.height * ratio) return;
+            const prevData = hasSigned ? canvas.toDataURL() : null;
+            canvas.width = rect.width * ratio;
+            canvas.height = rect.height * ratio;
+            ctx.scale(ratio, ratio);
+            ctx.lineWidth = 2.6;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = '#111111';
+            if (prevData) {
+                const img = new Image();
+                img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+                img.src = prevData;
+            }
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches ? e.touches[0] : e;
+            return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+        }
+
+        function startDraw(e) {
+            if (e.cancelable) e.preventDefault();
+            drawing = true;
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+        function moveDraw(e) {
+            if (!drawing) return;
+            if (e.cancelable) e.preventDefault();
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            hasSigned = true;
+        }
+        function endDraw() {
+            if (!drawing) return;
+            drawing = false;
+            ctx.closePath();
+        }
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', moveDraw);
+        window.addEventListener('mouseup', endDraw);
+        canvas.addEventListener('touchstart', startDraw, { passive: false });
+        canvas.addEventListener('touchmove', moveDraw, { passive: false });
+        window.addEventListener('touchend', endDraw);
+
+        return {
+            isEmpty: () => !hasSigned,
+            clear: () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                hasSigned = false;
+            },
+            toDataURL: () => {
+                // 匯出白底 PNG，方便在 Google 雲端硬碟預覽
+                const tmp = document.createElement('canvas');
+                tmp.width = canvas.width;
+                tmp.height = canvas.height;
+                const tctx = tmp.getContext('2d');
+                tctx.fillStyle = '#ffffff';
+                tctx.fillRect(0, 0, tmp.width, tmp.height);
+                tctx.drawImage(canvas, 0, 0);
+                return tmp.toDataURL('image/png');
+            }
+        };
+    }
+
+    const pads = {
+        parent: createSigPad('parent-sig'),
+        student: createSigPad('student-sig')
+    };
+
+    function clearPad(who) {
+        pads[who].clear();
+    }
+
+    function showError(msg) {
+        const box = document.getElementById('error-box');
+        box.innerText = msg;
+        box.style.display = 'block';
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    async function submitConsent() {
+        const errBox = document.getElementById('error-box');
+        errBox.style.display = 'none';
+
+        const school = document.getElementById('school').value.trim();
+        const className = document.getElementById('className').value.trim();
+        const seatNo = document.getElementById('seatNo').value.trim();
+        const parentChoice = document.querySelector('input[name="parentConsent"]:checked')?.value || '';
+        const studentChoice = document.querySelector('input[name="studentConsent"]:checked')?.value || '';
+        const parentDate = document.getElementById('parentDate').value;
+        const studentDate = document.getElementById('studentDate').value;
+
+        if (!school || !className || !seatNo) {
+            return showError('⚠️ 請填寫完整的「學校、班級、座號」。');
+        }
+        if (!parentChoice) {
+            return showError('⚠️ 請勾選「家長（法定代理人）意見」。');
+        }
+        if (pads.parent.isEmpty()) {
+            return showError('⚠️ 請完成「家長（法定代理人）簽章」。');
+        }
+        if (!parentDate) {
+            return showError('⚠️ 請填寫「家長簽署日期」。');
+        }
+        if (!studentChoice) {
+            return showError('⚠️ 請勾選「學生本人意見」。');
+        }
+        if (pads.student.isEmpty()) {
+            return showError('⚠️ 請完成「學生簽名」。');
+        }
+        if (!studentDate) {
+            return showError('⚠️ 請填寫「學生簽署日期」。');
+        }
+        if (!CONSENT_SCRIPT_URL || CONSENT_SCRIPT_URL.includes('PASTE_YOUR')) {
+            return showError('⚠️ 尚未設定後端上傳網址，請先在程式碼中填入 Google Apps Script 網址。');
+        }
+
+        const btn = document.getElementById('btn-submit');
+        btn.disabled = true;
+        btn.innerText = '⏳ 正在上傳簽署資料與簽名檔，請勿關閉視窗…';
+
+        const payload = {
+            school,
+            className,
+            seatNo,
+            parentConsent: parentChoice,
+            parentDate,
+            parentSig: pads.parent.toDataURL(),
+            studentConsent: studentChoice,
+            studentDate,
+            studentSig: pads.student.toDataURL()
+        };
+
+        try {
+            const res = await fetch(CONSENT_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+            if (!result.ok) throw new Error(result.error || '上傳失敗');
+
+            document.getElementById('form-wrapper').style.display = 'none';
+            const successBox = document.getElementById('success-wrapper');
+            successBox.style.display = 'block';
+            if (parentChoice === '同意' && studentChoice === '同意') {
+                document.getElementById('success-msg').innerHTML =
+                    '感謝家長與同學同意參與本研究！<br>已登記 <strong>' + school + ' ' + className + ' 班 ' + seatNo + ' 號</strong>，您可以安心關閉此網頁。';
+            } else {
+                document.getElementById('success-msg').innerHTML =
+                    '已收到您的回覆並尊重您的決定，不會進行後續問卷施測。您可以安心關閉此網頁。';
+            }
+            window.scrollTo(0, 0);
+        } catch (err) {
+            console.error(err);
+            showError('❌ 上傳失敗，請檢查網路連線後再試一次。您的簽名仍保留在畫面上。');
+            btn.disabled = false;
+            btn.innerText = '✅ 送出知情同意書';
+        }
+    }
+</script>
+</body>
+</html>
